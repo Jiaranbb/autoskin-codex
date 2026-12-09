@@ -9,7 +9,7 @@
   const INJECTION_ID = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
   const LAYOUT_STORAGE_KEY = "codex-dream-skin.layout";
   const THEME_STORAGE_KEY = "codex-dream-skin.theme";
-  const STYLE_VERSION = "36";
+  const STYLE_VERSION = "37";
   const ADAPTER_VERSION = "semantic-6";
   const LAYOUTS = new Set(["banner", "fullscreen"]);
   // Sidebar "new task" row gets a marker class so the structure CSS can restyle
@@ -1089,12 +1089,12 @@
     },
     get usagePercent() { return usagePercent; },
     get usageResetAt() { return usageResetAt; },
-    version: "3.5.13"
+    version: "3.5.14"
   };
   ensure();
   return {
     installed: true,
-    version: "3.5.13",
+    version: "3.5.14",
     layout: activeLayout,
     theme: activeTheme,
     themes: [...THEME_ORDER],
