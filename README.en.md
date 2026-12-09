@@ -20,16 +20,22 @@ around the safe local renderer-injection approach established by
 [`Finderchangchang/codex-autoskin`](https://github.com/Finderchangchang/codex-autoskin).
 
 The `skill/` directory is now an optional agent adapter and cross-platform toolbox, not the product
-boundary. `AutoSkin.app` embeds the local runtime and the Chiikawa Summer example, so ordinary use
+boundary. `CodexSkin.app` embeds the local runtime and the Chiikawa Summer example, so ordinary use
 does not depend on installing a Codex Skill.
 
 It keeps source images as ordinary files, separates official Codex appearance values from runtime
 styling, and previews fullscreen home, Banner, and new-chat surfaces independently before touching
-the live app. The repository includes a complete **Chiikawa Summer Pool** worked example.
+the live app. The repository includes two editable themes,
+[Chiikawa Summer Pool](skill/examples/chiikawa-summer) and
+[Hachiware Popsicle Club](skill/examples/hachiware-five).
 
-This is the only bundled editable example. The upstream Aurora Veil and Ember Bloom demo themes are
-not redistributed. The safe runtime, generator, previewer, and installer remain complete; cloned or
-newly generated themes are installed into durable `themes-private/` storage.
+The app installs Summer Pool on first launch. Use this command to install Popsicle Club.
+
+```bash
+python3 skill/scripts/install_theme.py skill/examples/hachiware-five --apply
+```
+
+Installed themes are stored in `themes-private/` and persist across runtime upgrades.
 
 ## Preview
 
@@ -65,7 +71,7 @@ Build and install the standalone macOS app:
 ```bash
 bash scripts/build-macos-app.sh
 bash scripts/install-macos-app.sh
-open "$HOME/Applications/AutoSkin.app"
+open "$HOME/Applications/CodexSkin.app"
 ```
 
 No initialization command is required after first launch. The app detects Codex, the installed

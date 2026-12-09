@@ -7,6 +7,39 @@ private struct CommandResult {
     let output: String
 }
 
+private func unregisterLoginItem() throws {
+    let service = SMAppService.mainApp
+    if service.status == .enabled || service.status == .requiresApproval {
+        try service.unregister()
+    }
+}
+
+private func prepareInstallation(at paths: [String]) throws {
+    let bundlePaths = Set(paths.map { URL(fileURLWithPath: $0).resolvingSymlinksInPath().path })
+    let running = NSWorkspace.shared.runningApplications.filter { app in
+        guard app.bundleIdentifier == Bundle.main.bundleIdentifier ||
+                app.bundleIdentifier == "app.codexskin.codex",
+              let url = app.bundleURL else { return false }
+        return bundlePaths.contains(url.resolvingSymlinksInPath().path)
+    }
+
+    for app in running where !app.isTerminated {
+        _ = app.terminate()
+    }
+    let deadline = Date().addingTimeInterval(10)
+    while running.contains(where: { !$0.isTerminated }) {
+        guard Date() < deadline else {
+            throw NSError(domain: "CodexSkinInstaller", code: 1, userInfo: [
+                NSLocalizedDescriptionKey: "Quit the installed AutoSkin or CodexSkin app and run the installer again."
+            ])
+        }
+        RunLoop.current.run(until: Date().addingTimeInterval(0.1))
+    }
+
+    // Use the same bundle identity as AutoSkin to remove its login item.
+    try unregisterLoginItem()
+}
+
 private final class AutoSkinAppDelegate: NSObject, NSApplicationDelegate {
     private let worker = DispatchQueue(label: "app.autoskin.codex.worker", qos: .userInitiated)
     private var statusItem: NSStatusItem!
@@ -16,7 +49,7 @@ private final class AutoSkinAppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
         buildMenu()
-        registerLoginItem()
+        try? unregisterLoginItem()
         ensureReady()
         refreshTimer = Timer.scheduledTimer(withTimeInterval: 10, repeats: true) { [weak self] _ in
             self?.refreshStatus()
@@ -25,18 +58,26 @@ private final class AutoSkinAppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationWillTerminate(_ notification: Notification) {
         refreshTimer?.invalidate()
-    }
-
-    private func registerLoginItem() {
-        guard #available(macOS 13.0, *) else { return }
-        if SMAppService.mainApp.status == .notRegistered {
-            try? SMAppService.mainApp.register()
+        // The skin is tied to the app lifecycle: shutting the app down must
+        // return Codex to the original skin. Run synchronously because the
+        // process exits right after this callback returns.
+        let pause = Process()
+        pause.executableURL = URL(fileURLWithPath: "/bin/bash")
+        pause.arguments = [commandScript.path, "shutdown"]
+        pause.standardOutput = FileHandle.nullDevice
+        pause.standardError = FileHandle.nullDevice
+        do {
+            try pause.run()
+            pause.waitUntilExit()
+        } catch {
+            // Nothing further to do while terminating; the paused marker from
+            // a previous shutdown is cleared on next launch.
         }
     }
 
     private var commandScript: URL {
         guard let resources = Bundle.main.resourceURL else {
-            fatalError("AutoSkin.app has no resource directory")
+            fatalError("CodexSkin.app has no resource directory")
         }
         return resources.appendingPathComponent("autoskin-app-command.sh")
     }
@@ -60,7 +101,7 @@ private final class AutoSkinAppDelegate: NSObject, NSApplicationDelegate {
         if let button = statusItem.button {
             button.image = statusIcon()
             button.contentTintColor = nil
-            button.toolTip = "AutoSkin for Codex"
+            button.toolTip = "CodexSkin for Codex"
         }
 
         let menu = NSMenu()
@@ -72,7 +113,7 @@ private final class AutoSkinAppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(.separator())
         menu.addItem(item("Open Theme Folder", #selector(openThemeFolder)))
         menu.addItem(.separator())
-        menu.addItem(item("Quit AutoSkin", #selector(quit), key: "q"))
+        menu.addItem(item("Quit CodexSkin", #selector(quit), key: "q"))
         statusItem.menu = menu
     }
 
@@ -104,7 +145,7 @@ private final class AutoSkinAppDelegate: NSObject, NSApplicationDelegate {
 
     private func setBusy(_ text: String?) {
         statusItem.button?.appearsDisabled = text != nil
-        statusItem.button?.toolTip = text ?? "AutoSkin for Codex"
+        statusItem.button?.toolTip = text ?? "CodexSkin for Codex"
     }
 
     private func runAction(
@@ -186,12 +227,12 @@ private final class AutoSkinAppDelegate: NSObject, NSApplicationDelegate {
         setBusy("Detecting Codex and themes…")
         worker.async { [weak self] in
             guard let self else { return }
-            let result = self.run("ensure")
+            let result = self.run("launch")
             DispatchQueue.main.async {
                 self.setBusy(nil)
                 self.refreshStatus()
                 if result.exitCode != 0 {
-                    self.showResult(title: "Automatic AutoSkin setup", result: result)
+                    self.showResult(title: "Automatic CodexSkin setup", result: result)
                 }
             }
         }
@@ -212,6 +253,16 @@ private final class AutoSkinAppDelegate: NSObject, NSApplicationDelegate {
 
     @objc private func quit() {
         NSApp.terminate(nil)
+    }
+}
+
+if CommandLine.arguments.dropFirst().first == "--prepare-install" {
+    do {
+        try prepareInstallation(at: Array(CommandLine.arguments.dropFirst(2)))
+        exit(EXIT_SUCCESS)
+    } catch {
+        FileHandle.standardError.write(Data("CodexSkin upgrade failed: \(error.localizedDescription)\n".utf8))
+        exit(EXIT_FAILURE)
     }
 }
 
