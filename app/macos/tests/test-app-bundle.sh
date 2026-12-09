@@ -20,11 +20,11 @@ if grep -q 'SMAppService.mainApp.register' "$REPO_ROOT/app/macos/AutoSkinApp.swi
   echo "CodexSkin.app must not register itself as a login item" >&2
   exit 1
 fi
-grep -q 'SMAppService.mainApp.unregister' "$REPO_ROOT/app/macos/AutoSkinApp.swift"
+grep -q 'try service.unregister()' "$REPO_ROOT/app/macos/AutoSkinApp.swift"
 grep -q 'run("launch")' "$REPO_ROOT/app/macos/AutoSkinApp.swift"
 grep -q '"shutdown"' "$REPO_ROOT/app/macos/AutoSkinApp.swift"
 [ -f "$RESOURCES/AutoSkinRuntime/examples/chiikawa-summer/theme.json" ]
-[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Contents/Info.plist")" = "app.codexskin.codex" ]
+[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Contents/Info.plist")" = "app.autoskin.codex" ]
 [ -f "$APP/Contents/Resources/AppIcon.icns" ]
 grep -q '<string>CodexSkin</string>' "$APP/Contents/Info.plist"
 grep -q 'Original Codex Skin' "$REPO_ROOT/app/macos/AutoSkinApp.swift"
