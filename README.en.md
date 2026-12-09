@@ -20,7 +20,7 @@ around the safe local renderer-injection approach established by
 [`Finderchangchang/codex-autoskin`](https://github.com/Finderchangchang/codex-autoskin).
 
 The `skill/` directory is now an optional agent adapter and cross-platform toolbox, not the product
-boundary. `AutoSkin.app` embeds the local runtime and the Chiikawa Summer example, so ordinary use
+boundary. `CodexSkin.app` embeds the local runtime and the Chiikawa Summer example, so ordinary use
 does not depend on installing a Codex Skill.
 
 It keeps source images as ordinary files, separates official Codex appearance values from runtime
@@ -71,7 +71,7 @@ Build and install the standalone macOS app:
 ```bash
 bash scripts/build-macos-app.sh
 bash scripts/install-macos-app.sh
-open "$HOME/Applications/AutoSkin.app"
+open "$HOME/Applications/CodexSkin.app"
 ```
 
 No initialization command is required after first launch. The app detects Codex, the installed
