@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 项目概述
 
-AutoSkin Codex 是一个独立的 macOS 菜单栏 App（AutoSkin.app），负责为 Codex／ChatGPT 桌面端安装、切换、暂停、恢复和验证自定义皮肤。`skill/` 目录是可选的 Agent 适配层（自然语言主题制作与跨平台脚本工具箱），不是产品本体。
+AutoSkin Codex 是一个独立的 macOS 菜单栏 App（CodexSkin.app），负责为 Codex／ChatGPT 桌面端安装、切换、暂停、恢复和验证自定义皮肤。`skill/` 目录是可选的 Agent 适配层（自然语言主题制作与跨平台脚本工具箱），不是产品本体。
 
 硬性安全边界（所有改动必须遵守）：
 - 永不修改、替换、重签名或取得官方 Codex／ChatGPT App bundle 或 `app.asar` 的所有权。
@@ -17,9 +17,9 @@ AutoSkin Codex 是一个独立的 macOS 菜单栏 App（AutoSkin.app），负责
 ### 构建 / 安装 App
 
 ```bash
-bash scripts/build-macos-app.sh        # 产出 ad-hoc 签名的 .build/AutoSkin.app 并校验签名与内置主题
+bash scripts/build-macos-app.sh        # 产出 ad-hoc 签名的 .build/CodexSkin.app 并校验签名与内置主题
 bash scripts/install-macos-app.sh      # 安装到 ~/Applications
-open "$HOME/Applications/AutoSkin.app"
+open "$HOME/Applications/CodexSkin.app"
 ```
 
 ### 测试
