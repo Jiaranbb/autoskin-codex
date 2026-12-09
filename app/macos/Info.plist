@@ -10,8 +10,9 @@
   <string>CodexSkin</string>
   <key>CFBundleIconFile</key>
   <string>AppIcon</string>
+  <!-- Keep the AutoSkin identity so its registered login item can be removed. -->
   <key>CFBundleIdentifier</key>
-  <string>app.codexskin.codex</string>
+  <string>app.autoskin.codex</string>
   <key>CFBundleInfoDictionaryVersion</key>
   <string>6.0</string>
   <key>CFBundleName</key>
