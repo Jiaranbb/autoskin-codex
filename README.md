@@ -4,7 +4,7 @@
 
 ## 更新记录
 
-- **2026-12-09**｜macOS 菜单栏应用更名为 **CodexSkin 0.3.34**。运行安装脚本升级时，会退出旧版 AutoSkin、注销旧登录项并安装新版，保留私有主题。
+- **2026-12-09**｜macOS 菜单栏应用 **AutoSkin** 更新至 **0.3.34**。安装脚本会退出旧版应用、注销旧登录项并安装新版，保留私有主题。
 - **2026-12-09**｜适配 Codex 26.9，稳定 Chat 和 Work 首页及输入框，修复侧栏选中状态的双描边与悬停抖动，并改进每周用量显示。
 - **2026-12-09**｜新增「五小八 · 棒冰俱乐部」主题示例。
 - **2026-11-02｜修复新对话无法点击发送**：恢复新版首页输入区域的鼠标交互，避免继承背景层的点击穿透设置。
@@ -21,7 +21,7 @@
 
 后续重要功能与兼容性更新会继续记录在这里。
 
-[![macOS App](https://img.shields.io/badge/macOS-CodexSkin.app-16ABC4)](#30-秒开始)
+[![macOS App](https://img.shields.io/badge/macOS-AutoSkin.app-16ABC4)](#30-秒开始)
 [![Windows App](https://img.shields.io/badge/Windows-AutoSkin.exe-16ABC4)](#windows-原生托盘-app)
 [![Optional Skill](https://img.shields.io/badge/Codex-Skill%20adapter-6A8790)](#可选skill-适配层)
 [![macOS tested](https://img.shields.io/badge/macOS-tested-16ABC4)](#支持的平台与依赖)
@@ -109,7 +109,7 @@ Windows 托盘菜单使用 Win11 风格的浅／深色自适应、圆角、现�
 ```bash
 bash scripts/build-macos-app.sh
 bash scripts/install-macos-app.sh
-open "$HOME/Applications/CodexSkin.app"
+open "$HOME/Applications/AutoSkin.app"
 ```
 
 第一次打开后无需运行初始化命令：App 会自动检测 Codex、运行时版本和已安装主题，缺失时自动
@@ -128,7 +128,7 @@ Codex GUI 更新后，运行时会重新扫描可见 DOM，并根据语义角色
 把下面这段话发给 Codex：
 
 ```text
-请从这个仓库安装 CodexSkin.app，并使用可选的 autoskin-codex Skill 制作主题。
+请从这个仓库安装 AutoSkin.app，并使用可选的 autoskin-codex Skill 制作主题。
 安装后先运行 doctor，不要修改或替换官方 Codex App。克隆内置的 Chiikawa Summer
 示例并生成预览，等我确认预览后再安装和应用主题。完成后验证首页、新建对话、侧栏、
 输入框和重启后的显示状态。

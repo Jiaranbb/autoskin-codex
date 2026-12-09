@@ -169,7 +169,7 @@ case "$COMMAND" in
   self-test)
     require_resources
     /usr/bin/python3 "$AUTOSKIN_ROOT/scripts/theme_tool.py" validate "$STARTER_THEME"
-    echo "CodexSkin.app resources are valid."
+    echo "AutoSkin.app resources are valid."
     ;;
   *)
     die "unknown command: $COMMAND"

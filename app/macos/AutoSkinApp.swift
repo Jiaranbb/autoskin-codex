@@ -29,8 +29,8 @@ private func prepareInstallation(at paths: [String]) throws {
     let deadline = Date().addingTimeInterval(10)
     while running.contains(where: { !$0.isTerminated }) {
         guard Date() < deadline else {
-            throw NSError(domain: "CodexSkinInstaller", code: 1, userInfo: [
-                NSLocalizedDescriptionKey: "Quit the installed AutoSkin or CodexSkin app and run the installer again."
+            throw NSError(domain: "AutoSkinInstaller", code: 1, userInfo: [
+                NSLocalizedDescriptionKey: "Quit the previous menu bar app and run the installer again."
             ])
         }
         RunLoop.current.run(until: Date().addingTimeInterval(0.1))
@@ -77,7 +77,7 @@ private final class AutoSkinAppDelegate: NSObject, NSApplicationDelegate {
 
     private var commandScript: URL {
         guard let resources = Bundle.main.resourceURL else {
-            fatalError("CodexSkin.app has no resource directory")
+            fatalError("AutoSkin.app has no resource directory")
         }
         return resources.appendingPathComponent("autoskin-app-command.sh")
     }
@@ -101,7 +101,7 @@ private final class AutoSkinAppDelegate: NSObject, NSApplicationDelegate {
         if let button = statusItem.button {
             button.image = statusIcon()
             button.contentTintColor = nil
-            button.toolTip = "CodexSkin for Codex"
+            button.toolTip = "AutoSkin for Codex"
         }
 
         let menu = NSMenu()
@@ -113,7 +113,7 @@ private final class AutoSkinAppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(.separator())
         menu.addItem(item("Open Theme Folder", #selector(openThemeFolder)))
         menu.addItem(.separator())
-        menu.addItem(item("Quit CodexSkin", #selector(quit), key: "q"))
+        menu.addItem(item("Quit AutoSkin", #selector(quit), key: "q"))
         statusItem.menu = menu
     }
 
@@ -145,7 +145,7 @@ private final class AutoSkinAppDelegate: NSObject, NSApplicationDelegate {
 
     private func setBusy(_ text: String?) {
         statusItem.button?.appearsDisabled = text != nil
-        statusItem.button?.toolTip = text ?? "CodexSkin for Codex"
+        statusItem.button?.toolTip = text ?? "AutoSkin for Codex"
     }
 
     private func runAction(
@@ -232,7 +232,7 @@ private final class AutoSkinAppDelegate: NSObject, NSApplicationDelegate {
                 self.setBusy(nil)
                 self.refreshStatus()
                 if result.exitCode != 0 {
-                    self.showResult(title: "Automatic CodexSkin setup", result: result)
+                    self.showResult(title: "Automatic AutoSkin setup", result: result)
                 }
             }
         }
@@ -261,7 +261,7 @@ if CommandLine.arguments.dropFirst().first == "--prepare-install" {
         try prepareInstallation(at: Array(CommandLine.arguments.dropFirst(2)))
         exit(EXIT_SUCCESS)
     } catch {
-        FileHandle.standardError.write(Data("CodexSkin upgrade failed: \(error.localizedDescription)\n".utf8))
+        FileHandle.standardError.write(Data("AutoSkin upgrade failed: \(error.localizedDescription)\n".utf8))
         exit(EXIT_FAILURE)
     }
 }

@@ -2,8 +2,8 @@
 
 ## Unreleased
 
-- Rename the macOS menu bar app to CodexSkin and update it to 0.3.34 (37), with renderer 3.5.14 and style revision 37.
-- Preserve the AutoSkin bundle identifier so upgrades can quit the old app, unregister its login item, and replace it with CodexSkin while preserving private themes.
+- Update the AutoSkin macOS menu bar app to 0.3.34 (37), with renderer 3.5.14 and style revision 37.
+- Quit the previously installed app and unregister its login item during upgrades while preserving private themes.
 - Adapt to the Codex 26.9 layout and stabilize Chat and Work home screens, the Work composer, and read-only conversations.
 - Fix duplicate active outlines and hover flicker in the sidebar, and tie the weekly usage indicator to the native usage button.
 - Add the Hachiware Popsicle Club theme example.

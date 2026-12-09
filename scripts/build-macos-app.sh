@@ -3,13 +3,13 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 BUILD_ROOT="${1:-$REPO_ROOT/.build}"
-APP_BUNDLE="$BUILD_ROOT/CodexSkin.app"
+APP_BUNDLE="$BUILD_ROOT/AutoSkin.app"
 CONTENTS="$APP_BUNDLE/Contents"
 RESOURCES="$CONTENTS/Resources"
 RUNTIME="$RESOURCES/AutoSkinRuntime"
 
 case "$APP_BUNDLE" in
-  */.build/CodexSkin.app|*/CodexSkin.app) ;;
+  */.build/AutoSkin.app|*/AutoSkin.app) ;;
   *) echo "Refusing unexpected app output: $APP_BUNDLE" >&2; exit 1 ;;
 esac
 
@@ -30,7 +30,7 @@ xcrun swiftc \
   -framework ServiceManagement \
   -target "$(uname -m)-apple-macos13.0" \
   "$REPO_ROOT/app/macos/AutoSkinApp.swift" \
-  -o "$CONTENTS/MacOS/CodexSkin"
+  -o "$CONTENTS/MacOS/AutoSkin"
 
 /usr/bin/codesign --force --deep --sign - "$APP_BUNDLE" >/dev/null
 /usr/bin/plutil -lint "$CONTENTS/Info.plist" >/dev/null

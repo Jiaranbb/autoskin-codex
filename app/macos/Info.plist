@@ -5,9 +5,9 @@
   <key>CFBundleDevelopmentRegion</key>
   <string>en</string>
   <key>CFBundleDisplayName</key>
-  <string>CodexSkin</string>
+  <string>AutoSkin</string>
   <key>CFBundleExecutable</key>
-  <string>CodexSkin</string>
+  <string>AutoSkin</string>
   <key>CFBundleIconFile</key>
   <string>AppIcon</string>
   <!-- Keep the AutoSkin identity so its registered login item can be removed. -->
@@ -16,7 +16,7 @@
   <key>CFBundleInfoDictionaryVersion</key>
   <string>6.0</string>
   <key>CFBundleName</key>
-  <string>CodexSkin</string>
+  <string>AutoSkin</string>
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleShortVersionString</key>
