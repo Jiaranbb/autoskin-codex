@@ -93,6 +93,11 @@ html.dream-theme-hachiware-five .dream-sidebar [aria-current="page"] {
   background: linear-gradient(100deg, #D3EDF9, #FDF9DF) !important;
   box-shadow: 0 3px 10px #76A9C026 !important;
 }
+html.dream-theme-hachiware-five .dream-sidebar [aria-current="page"] [aria-current="page"] {
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
 html.dream-theme-hachiware-five .dream-sidebar button.dream-new-task {
   position: relative !important;
   min-height: 42px;
@@ -116,7 +121,11 @@ html.dream-theme-hachiware-five .dream-sidebar button[aria-label="Open profile m
 html.dream-theme-hachiware-five .dream-sidebar button[aria-label="打开个人资料菜单"] {
   border: 1px solid #A8CEE1 !important;
   background: linear-gradient(135deg, #FFF8D8, #E2F3FC) !important;
-  box-shadow: 0 5px 14px #7FB1C62B, inset 0 0 0 2px #FFFFFFAA !important;
+  box-shadow: 0 5px 14px #7FB1C62B !important;
+}
+html.dream-theme-hachiware-five .dream-sidebar button[aria-label="Open profile menu"] img,
+html.dream-theme-hachiware-five .dream-sidebar button[aria-label="打开个人资料菜单"] img {
+  box-shadow: none !important;
 }
 html.dream-theme-hachiware-five .dream-sidebar button[aria-label="Open profile menu"]::after,
 html.dream-theme-hachiware-five .dream-sidebar button[aria-label="打开个人资料菜单"]::after { color: #DE93A0; }
