@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Rename the macOS menu bar app to CodexSkin and update it to 0.3.34 (37), with renderer 3.5.14 and style revision 37.
+- Preserve the AutoSkin bundle identifier so upgrades can quit the old app, unregister its login item, and replace it with CodexSkin while preserving private themes.
+- Adapt to the Codex 26.9 layout and stabilize Chat and Work home screens, the Work composer, and read-only conversations.
+- Fix duplicate active outlines and hover flicker in the sidebar, and tie the weekly usage indicator to the native usage button.
+- Add the Hachiware Popsicle Club theme example.
 - Restore pointer interaction on the nested Work-home composer so its editor and send button remain clickable.
 - Keep themed mode-switch icons in the button flow when the native button applies absolute positioning to its pseudo-elements.
 - Stabilize the active Work home hero when the fullscreen layout moves it outside the viewport, preventing repeated layout and composer oscillation.
@@ -32,7 +37,7 @@
 - Rename the external runtime directory to `CodexAutoSkin` and copy recognized legacy `CodexDreamSkin` state automatically without removing the old directory.
 - Add a semantic, confidence-scored DOM adapter so core styling does not depend on Codex build-time classes.
 - Surface stale GUI compatibility and recover the renderer automatically after Codex updates.
-- Keep Chiikawa Summer Pool as the only bundled editable theme example.
+- Keep Chiikawa Summer Pool as the default bundled editable theme example.
 - Remove the upstream Aurora Veil and Ember Bloom demo themes from the public package.
 - Allow runtime installation to finish cleanly before a private theme has been installed.
 - Detect renderer-level skin loss after a desktop app update and automatically reinject the theme.
