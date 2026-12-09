@@ -3,7 +3,7 @@
 AutoSkin is a standalone local application. The Codex Skill is an optional automation adapter.
 
 ```text
-AutoSkin.app
+CodexSkin.app
 ├── native macOS menu-bar controller
 ├── bundled safe runtime and verifier
 ├── bundled Chiikawa Summer starter theme
@@ -60,9 +60,9 @@ mode switch's hit targets and canvas alignment at every viewport/layout combinat
 ```bash
 bash scripts/build-macos-app.sh
 bash scripts/install-macos-app.sh
-open "$HOME/Applications/AutoSkin.app"
+open "$HOME/Applications/CodexSkin.app"
 ```
 
-`scripts/build-macos-app.sh` creates an ad-hoc signed `.build/AutoSkin.app`, validates its embedded
+`scripts/build-macos-app.sh` creates an ad-hoc signed `.build/CodexSkin.app`, validates its embedded
 theme resources, and verifies the bundle signature. A release pipeline can replace ad-hoc signing
 with Developer ID signing and notarization without changing the runtime boundary.
